@@ -39,7 +39,8 @@ func NewUserService(logger *slog.Logger, userRepo repository.UserRepository, loa
 		logger:   logger,
 		userRepo: userRepo,
 		loanRepo: loanRepo,
-		jwtSign:  jwtSign}
+		jwtSign:  jwtSign,
+	}
 }
 
 func (s *userService) Register(user *domain.User) error {
