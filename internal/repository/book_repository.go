@@ -37,7 +37,7 @@ func (r *bookRepository) GetByGenre(genreID uint) ([]domain.Book, error) {
 	err := r.DB.
 		Preload("Author").Preload("Genres").
 		Joins("JOIN book_genres ON book_genres.book_id = books.id").
-		Where("book_genres.genre").Find(&books).Error
+		Where("book_genres.genre_id=?").Find(&books).Error
 	if err != nil {
 		return nil, err
 	}
